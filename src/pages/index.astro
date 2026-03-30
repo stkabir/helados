@@ -1,17 +1,24 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import NavBar from '../components/NavBar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import TickerBand from '../components/TickerBand.astro';
+import FlavorsSection from '../components/FlavorsSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import SocialSection from '../components/SocialSection.astro';
+import FooterSection from '../components/FooterSection.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <NavBar />
+  <main>
+    <HeroSection />
+    <TickerBand />
+    <FlavorsSection />
+    <AboutSection />
+    <FeaturesSection />
+    <SocialSection />
+  </main>
+  <FooterSection />
+</Layout>

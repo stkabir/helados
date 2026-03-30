@@ -1,0 +1,153 @@
+---
+const flavors = [
+  {
+    emoji: '🍓',
+    name: 'Fresa Silvestre',
+    desc: 'Fresas frescas seleccionadas, crema batida artesanal y un toque de vainilla pura.',
+    headerBg: 'bg-neo-accent',
+    headerText: 'text-white',
+    badge: 'FAVORITO',
+    badgeBg: 'bg-black',
+    badgeText: 'text-white',
+    offset: false,
+  },
+  {
+    emoji: '🍫',
+    name: 'Chocolate Intenso',
+    desc: 'Cacao al 70% con leche entera y mantequilla de cacao. Para los amantes del chocolate.',
+    headerBg: 'bg-black',
+    headerText: 'text-neo-secondary',
+    badge: 'CLÁSICO',
+    badgeBg: 'bg-neo-secondary',
+    badgeText: 'text-black',
+    offset: true,
+  },
+  {
+    emoji: '🥭',
+    name: 'Mango Loco',
+    desc: 'Mango tropical de temporada con un toque secreto de limón y un guiño de chile.',
+    headerBg: 'bg-neo-secondary',
+    headerText: 'text-black',
+    badge: 'TEMPORADA',
+    badgeBg: 'bg-neo-accent',
+    badgeText: 'text-white',
+    offset: false,
+  },
+  {
+    emoji: '🫐',
+    name: 'Mora Azul',
+    desc: 'Moras silvestres con yogurt cremoso. Dulce, ácido y totalmente irresistible.',
+    headerBg: 'bg-neo-muted',
+    headerText: 'text-black',
+    badge: 'NUEVO',
+    badgeBg: 'bg-neo-accent',
+    badgeText: 'text-white',
+    offset: false,
+  },
+  {
+    emoji: '🍋',
+    name: 'Limón Helado',
+    desc: 'Helado de limón con ralladura fresca. Refrescante, ácido y perfecto para el calor.',
+    headerBg: 'bg-neo-secondary',
+    headerText: 'text-black',
+    badge: 'REFRESCANTE',
+    badgeBg: 'bg-black',
+    badgeText: 'text-white',
+    offset: true,
+  },
+  {
+    emoji: '🥥',
+    name: 'Coco Caribe',
+    desc: 'Leche de coco pura y suave. Un viaje al Caribe en cada cucharada.',
+    headerBg: 'bg-neo-muted',
+    headerText: 'text-black',
+    badge: 'EXÓTICO',
+    badgeBg: 'bg-black',
+    badgeText: 'text-white',
+    offset: false,
+  },
+] as const;
+---
+
+<section id="sabores" class="py-20 lg:py-32 bg-neo-bg relative overflow-hidden">
+  <!-- Subtle dot texture -->
+  <div class="absolute inset-0 neo-dots opacity-[0.035] pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Header -->
+    <div class="mb-16 lg:mb-20">
+      <div class="inline-block mb-5 rotate-[-1deg]">
+        <div class="border-4 border-black bg-neo-secondary px-5 py-2 shadow-neo-sm">
+          <span class="font-black uppercase text-sm tracking-widest">Nuestros Sabores</span>
+        </div>
+      </div>
+      <h2 class="font-black text-[clamp(3rem,10vw,7rem)] tracking-tighter leading-none uppercase">
+        ELIGE TU<br />
+        <span class="text-stroke">FAVORITO</span>
+      </h2>
+      <p class="mt-4 font-bold text-lg sm:text-xl text-black/60 max-w-xl">
+        Sabores únicos, ingredientes frescos. Cada bola es un mundo.
+      </p>
+    </div>
+
+    <!-- Flavor Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      {flavors.map((flavor, i) => (
+        <article
+          class={[
+            'group relative border-4 border-black bg-white shadow-neo-md',
+            'hover:shadow-neo-xl hover:-translate-y-2 transition-all duration-200 overflow-hidden',
+            i === 1 || i === 4 ? 'lg:translate-y-6' : '',
+          ].join(' ')}
+        >
+          <!-- Colored Header -->
+          <div class={`${flavor.headerBg} ${flavor.headerText} border-b-4 border-black p-6 relative`}>
+            <!-- Badge -->
+            <div class={`absolute top-3 right-3 ${flavor.badgeBg} ${flavor.badgeText} border-2 border-black px-2 py-0.5 font-black text-[10px] uppercase tracking-widest rotate-[3deg]`}>
+              {flavor.badge}
+            </div>
+            <span class="text-6xl" role="img" aria-label={flavor.name}>{flavor.emoji}</span>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6">
+            <h3 class="font-black text-xl uppercase tracking-tight mb-2">{flavor.name}</h3>
+            <p class="font-bold text-sm leading-relaxed text-black/70">{flavor.desc}</p>
+          </div>
+
+          <!-- Footer CTA -->
+          <div class="px-6 pb-6">
+            <div class="border-t-2 border-black pt-4">
+              <a
+                href="https://www.instagram.com/maskanieves/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full text-center border-4 border-black bg-neo-bg font-black uppercase text-xs tracking-widest py-3 shadow-neo-sm hover:shadow-none hover:bg-neo-secondary hover:translate-x-[4px] hover:translate-y-[4px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all duration-100"
+              >
+                Me Interesa →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="mt-16 text-center">
+      <div class="inline-block border-4 border-black bg-black text-white px-8 py-5 shadow-neo-md rotate-[-1deg] hover:rotate-0 hover:shadow-neo-xl transition-all duration-200">
+        <p class="font-black text-lg sm:text-xl uppercase tracking-tight">
+          ¿No encuentras tu sabor favorito?
+          <a
+            href="https://www.instagram.com/maskanieves/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-neo-secondary underline underline-offset-4 hover:no-underline"
+          >
+            ¡Escríbenos!
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

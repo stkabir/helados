@@ -1,0 +1,96 @@
+---
+const features = [
+  {
+    icon: '🌿',
+    title: 'Sin Conservantes',
+    desc: 'Ingredientes frescos y naturales, sin aditivos ni artificiales. Nada de más, nada de menos.',
+    headerBg: 'bg-neo-muted',
+    offset: false,
+  },
+  {
+    icon: '👐',
+    title: 'Hecho a Mano',
+    desc: 'Cada lote preparado artesanalmente con técnicas tradicionales que preservan el sabor auténtico.',
+    headerBg: 'bg-neo-secondary',
+    offset: true,
+  },
+  {
+    icon: '✨',
+    title: 'Sabores Únicos',
+    desc: 'Recetas exclusivas que no encontrarás en ningún otro lugar. La creatividad es nuestro ingrediente secreto.',
+    headerBg: 'bg-neo-accent',
+    offset: false,
+  },
+] as const;
+---
+
+<section class="py-20 lg:py-32 bg-neo-bg relative overflow-hidden">
+  <!-- Grid texture -->
+  <div class="absolute inset-0 neo-grid pointer-events-none opacity-50" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Header -->
+    <div class="mb-16 lg:mb-20 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+      <div>
+        <div class="inline-block mb-5 rotate-[1deg]">
+          <div class="border-4 border-black bg-neo-accent px-5 py-2 shadow-neo-sm">
+            <span class="font-black uppercase text-sm tracking-widest text-white">¿Por qué Maskanieves?</span>
+          </div>
+        </div>
+        <h2 class="font-black text-[clamp(2.5rem,8vw,6rem)] tracking-tighter leading-none uppercase">
+          LO QUE NOS<br />
+          <span class="text-stroke">HACE ÚNICOS</span>
+        </h2>
+      </div>
+
+      <!-- Decorative rotating star badge -->
+      <div class="hidden lg:block flex-shrink-0 relative w-28 h-28" aria-hidden="true">
+        <div class="absolute inset-0 border-4 border-black bg-neo-secondary rounded-full animate-spin-slow flex items-center justify-center">
+          <span class="font-black text-xs uppercase tracking-widest text-black text-center leading-tight px-2">
+            DESDE<br/>2020
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+      {features.map((feat, i) => (
+        <article
+          class={[
+            'border-4 border-black bg-white shadow-neo-lg',
+            'hover:shadow-neo-xl hover:-translate-y-2 transition-all duration-200 overflow-hidden',
+            i === 1 ? 'md:translate-y-10' : '',
+          ].join(' ')}
+        >
+          <!-- Colored icon area -->
+          <div class={`${feat.headerBg} border-b-4 border-black p-8`}>
+            <span class="text-6xl" role="img" aria-label={feat.title}>{feat.icon}</span>
+          </div>
+
+          <!-- Content -->
+          <div class="p-8">
+            <h3 class="font-black text-2xl uppercase tracking-tight mb-3">{feat.title}</h3>
+            <p class="font-bold text-base leading-relaxed text-black/65">{feat.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Bottom divider band -->
+    <div class="mt-20 border-4 border-black bg-black py-6 px-8 shadow-neo-md -rotate-[0.5deg]">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="font-black text-white uppercase text-lg tracking-tight">
+          ¿Listo para probar el mejor helado de tu vida?
+        </p>
+        <a
+          href="#sabores"
+          class="border-4 border-white bg-neo-secondary text-black font-black uppercase text-sm tracking-widest px-6 py-3 shadow-neo-white hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all duration-100 whitespace-nowrap"
+        >
+          Ver Sabores →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

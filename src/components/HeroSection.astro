@@ -1,0 +1,146 @@
+---
+---
+
+<section class="relative min-h-[calc(100vh-5rem)] neo-grid overflow-hidden flex items-center">
+  <!-- Decorative blobs (background layer) -->
+  <div
+    class="absolute -top-20 -left-20 w-72 h-72 border-4 border-black bg-neo-muted rounded-full opacity-30 pointer-events-none"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute -bottom-24 -right-16 w-96 h-96 border-4 border-black bg-neo-secondary rounded-full opacity-20 pointer-events-none"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-8 items-center">
+
+      <!-- LEFT: Text Content -->
+      <div class="relative">
+
+        <!-- Intro badge (rotated sticker) -->
+        <div class="inline-block mb-6 -rotate-2">
+          <div class="border-4 border-black bg-neo-secondary px-5 py-2 shadow-neo-sm">
+            <span class="font-black uppercase text-sm tracking-widest">🍦 Helados Artesanales</span>
+          </div>
+        </div>
+
+        <!-- Main headline -->
+        <h1 class="font-black leading-none tracking-tighter mb-6" aria-label="Maskanieves">
+          <span class="block text-[clamp(4rem,12vw,8rem)] text-black">MASKA</span>
+          <span class="block text-[clamp(4rem,12vw,8rem)] text-stroke">NIEVES</span>
+        </h1>
+
+        <!-- Subheadline with left accent border -->
+        <div class="border-l-8 border-black pl-5 mb-8 max-w-lg">
+          <p class="font-bold text-xl sm:text-2xl leading-snug text-black">
+            Los helados más cremosos y deliciosos.
+            <span class="bg-neo-secondary px-1 inline">Cada sabor, una experiencia.</span>
+          </p>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <a
+            href="#sabores"
+            class="inline-flex items-center justify-center border-4 border-black bg-neo-accent text-white font-black uppercase text-sm tracking-widest px-8 py-4 shadow-neo-md hover:-translate-y-1 hover:shadow-neo-lg active:translate-y-0 active:translate-x-[4px] active:shadow-none transition-all duration-100"
+          >
+            Ver Sabores →
+          </a>
+          <a
+            href="https://www.instagram.com/maskanieves/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 border-4 border-black bg-white text-black font-black uppercase text-sm tracking-widest px-8 py-4 shadow-neo-md hover:-translate-y-1 hover:shadow-neo-lg active:translate-y-0 active:translate-x-[4px] active:shadow-none transition-all duration-100"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            Síguenos en IG
+          </a>
+        </div>
+
+        <!-- Social proof -->
+        <div class="flex items-center gap-4 flex-wrap">
+          <div class="flex items-center gap-0.5" aria-label="5 estrellas">
+            <span class="text-neo-secondary text-2xl" aria-hidden="true">★★★★★</span>
+          </div>
+          <span class="font-bold text-sm uppercase tracking-wide">Favorito de la ciudad</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Visual Collage -->
+      <div class="relative flex items-center justify-center min-h-[380px] lg:min-h-[480px]">
+
+        <!-- Background offset boxes (stacked depth effect) -->
+        <div
+          class="absolute border-4 border-black bg-neo-secondary w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rotate-[8deg] shadow-[16px_16px_0px_0px_#000]"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="absolute border-4 border-black bg-white w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rotate-[4deg] shadow-[12px_12px_0px_0px_#000]"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Main ice cream box (animated float) -->
+        <div
+          class="relative border-4 border-black bg-neo-muted w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 flex items-center justify-center shadow-neo-xl animate-float"
+        >
+          <span class="text-[7rem] sm:text-[8rem]" role="img" aria-label="Helado">🍦</span>
+        </div>
+
+        <!-- Sticker: CREMOSO (top-right) -->
+        <div
+          class="absolute top-2 right-2 sm:-top-4 sm:-right-4 border-4 border-black bg-neo-accent text-white px-3 py-2 font-black text-xs uppercase tracking-widest shadow-neo-sm rotate-12 hover:rotate-6 transition-all duration-200 cursor-default"
+          aria-hidden="true"
+        >
+          ⭐ CREMOSO
+        </div>
+
+        <!-- Sticker: 100% NATURAL (bottom-left) -->
+        <div
+          class="absolute bottom-2 left-2 sm:-bottom-4 sm:-left-4 border-4 border-black bg-neo-secondary px-4 py-2 font-black text-xs sm:text-sm uppercase tracking-wide shadow-neo-sm -rotate-6 cursor-default"
+          aria-hidden="true"
+        >
+          100% NATURAL
+        </div>
+
+        <!-- Counter sticker: 6 SABORES (right side, desktop only) -->
+        <div
+          class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 lg:translate-x-0 border-4 border-black bg-white w-16 h-16 flex-col items-center justify-center shadow-neo-sm -rotate-3 hidden lg:flex"
+          aria-hidden="true"
+        >
+          <span class="font-black text-2xl leading-none">6+</span>
+          <span class="font-black text-[9px] uppercase tracking-tight">Sabores</span>
+        </div>
+
+        <!-- Decorative spinning circle (bottom-right) -->
+        <div
+          class="absolute bottom-4 right-16 w-10 h-10 border-4 border-black bg-neo-accent rounded-full animate-spin-slow hidden sm:block"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Decorative square (top-left) -->
+        <div
+          class="absolute top-6 left-6 w-8 h-8 border-4 border-black bg-black rotate-12 hidden sm:block"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Background watermark text -->
+        <div
+          class="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <span class="font-black text-[10rem] lg:text-[14rem] text-black/[0.025] leading-none uppercase">
+            ICE
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom divider line -->
+  <div class="absolute bottom-0 left-0 right-0 h-1 bg-black" aria-hidden="true"></div>
+</section>

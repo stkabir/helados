@@ -1,0 +1,84 @@
+---
+const stats = [
+  { number: '6+',    label: 'Sabores Únicos' },
+  { number: '100%',  label: 'Ingredientes Naturales' },
+  { number: '0',     label: 'Conservantes' },
+  { number: '∞',     label: 'Amor en Cada Bola' },
+] as const;
+---
+
+<section id="nosotros" class="py-20 lg:py-32 bg-black text-white relative overflow-hidden">
+  <!-- White dot texture overlay -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px); background-size: 28px 28px;"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Decorative rotated text in background -->
+  <div
+    class="absolute -right-10 top-1/2 -translate-y-1/2 -rotate-90 font-black text-[10rem] lg:text-[14rem] text-white/[0.04] leading-none select-none pointer-events-none uppercase"
+    aria-hidden="true"
+  >
+    HELADOS
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-start">
+
+      <!-- Left: Story -->
+      <div>
+        <div class="inline-block mb-8">
+          <div class="border-4 border-white bg-neo-accent px-5 py-2 shadow-neo-white">
+            <span class="font-black uppercase text-sm tracking-widest text-white">Nuestra Historia</span>
+          </div>
+        </div>
+
+        <blockquote class="mb-8">
+          <p class="font-black text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-neo-secondary">
+            "Nacimos con un sueño: que cada helado cuente una historia."
+          </p>
+        </blockquote>
+
+        <p class="font-bold text-lg leading-relaxed text-white/75 mb-6">
+          Somos Maskanieves, una pequeña heladería artesanal con grandes sueños.
+          Cada día preparamos nuestros helados con los ingredientes más frescos,
+          sin conservantes artificiales, poniendo puro amor y pasión en cada bola.
+        </p>
+
+        <p class="font-bold text-lg leading-relaxed text-white/75 mb-10">
+          Nos inspira la tradición heladera y el sabor auténtico de los ingredientes
+          naturales. Creemos que un buen helado puede cambiar el humor de cualquier día.
+        </p>
+
+        <a
+          href="#sabores"
+          class="inline-flex items-center border-4 border-white bg-neo-secondary text-black font-black uppercase text-sm tracking-widest px-8 py-4 shadow-neo-white hover:shadow-neo-white-lg hover:-translate-y-1 active:translate-y-0 active:translate-x-[4px] active:shadow-none transition-all duration-100"
+        >
+          Ver Nuestros Sabores →
+        </a>
+      </div>
+
+      <!-- Right: Stats Grid -->
+      <div class="grid grid-cols-2 gap-5">
+        {stats.map((stat) => (
+          <div class="border-4 border-white bg-white/5 p-6 shadow-neo-white hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
+            <div class="font-black text-4xl sm:text-5xl text-neo-secondary leading-none mb-2">
+              {stat.number}
+            </div>
+            <div class="font-bold text-xs uppercase tracking-widest text-white/60">
+              {stat.label}
+            </div>
+          </div>
+        ))}
+
+        <!-- Tagline card (full width) -->
+        <div class="col-span-2 border-4 border-white bg-neo-secondary p-6 shadow-neo-white">
+          <p class="font-black text-black text-xl sm:text-2xl uppercase tracking-tight leading-tight">
+            🍦 "Más frío, más rico,<br />más Maskanieves."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
