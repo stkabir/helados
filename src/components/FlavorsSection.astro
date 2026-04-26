@@ -1,72 +1,5 @@
 ---
-const flavors = [
-  {
-    emoji: '🍓',
-    name: 'Fresa Silvestre',
-    desc: 'Fresas frescas seleccionadas, crema batida artesanal y un toque de vainilla pura.',
-    headerBg: 'bg-neo-accent',
-    headerText: 'text-white',
-    badge: 'FAVORITO',
-    badgeBg: 'bg-black',
-    badgeText: 'text-white',
-    offset: false,
-  },
-  {
-    emoji: '🍫',
-    name: 'Chocolate Intenso',
-    desc: 'Cacao al 70% con leche entera y mantequilla de cacao. Para los amantes del chocolate.',
-    headerBg: 'bg-black',
-    headerText: 'text-neo-secondary',
-    badge: 'CLÁSICO',
-    badgeBg: 'bg-neo-secondary',
-    badgeText: 'text-black',
-    offset: true,
-  },
-  {
-    emoji: '🥭',
-    name: 'Mango Loco',
-    desc: 'Mango tropical de temporada con un toque secreto de limón y un guiño de chile.',
-    headerBg: 'bg-neo-secondary',
-    headerText: 'text-black',
-    badge: 'TEMPORADA',
-    badgeBg: 'bg-neo-accent',
-    badgeText: 'text-white',
-    offset: false,
-  },
-  {
-    emoji: '🫐',
-    name: 'Mora Azul',
-    desc: 'Moras silvestres con yogurt cremoso. Dulce, ácido y totalmente irresistible.',
-    headerBg: 'bg-neo-muted',
-    headerText: 'text-black',
-    badge: 'NUEVO',
-    badgeBg: 'bg-neo-accent',
-    badgeText: 'text-white',
-    offset: false,
-  },
-  {
-    emoji: '🍋',
-    name: 'Limón Helado',
-    desc: 'Helado de limón con ralladura fresca. Refrescante, ácido y perfecto para el calor.',
-    headerBg: 'bg-neo-secondary',
-    headerText: 'text-black',
-    badge: 'REFRESCANTE',
-    badgeBg: 'bg-black',
-    badgeText: 'text-white',
-    offset: true,
-  },
-  {
-    emoji: '🥥',
-    name: 'Coco Caribe',
-    desc: 'Leche de coco pura y suave. Un viaje al Caribe en cada cucharada.',
-    headerBg: 'bg-neo-muted',
-    headerText: 'text-black',
-    badge: 'EXÓTICO',
-    badgeBg: 'bg-black',
-    badgeText: 'text-white',
-    offset: false,
-  },
-] as const;
+import { flavors } from '../data/flavors';
 ---
 
 <section id="sabores" class="py-20 lg:py-32 bg-neo-bg relative overflow-hidden">
@@ -120,9 +53,7 @@ const flavors = [
           <div class="px-6 pb-6">
             <div class="border-t-2 border-black pt-4">
               <a
-                href="https://www.instagram.com/maskanieves/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`/sabor/${flavor.slug}`}
                 class="block w-full text-center border-4 border-black bg-neo-bg font-black uppercase text-xs tracking-widest py-3 shadow-neo-sm hover:shadow-none hover:bg-neo-secondary hover:translate-x-[4px] hover:translate-y-[4px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all duration-100"
               >
                 Me Interesa →

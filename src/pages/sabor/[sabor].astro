@@ -1,0 +1,125 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NavBar from '../../components/NavBar.astro';
+import { flavors } from '../../data/flavors';
+
+export function getStaticPaths() {
+  return flavors.map((flavor) => ({
+    params: { sabor: flavor.slug },
+    props: { flavor },
+  }));
+}
+
+const { flavor } = Astro.props;
+
+const colorClasses: Record<string, { bg: string; text: string; border: string }> = {
+  accent: { bg: 'bg-neo-accent', text: 'text-white', border: 'border-black' },
+  secondary: { bg: 'bg-neo-secondary', text: 'text-black', border: 'border-black' },
+  muted: { bg: 'bg-neo-muted', text: 'text-black', border: 'border-black' },
+};
+
+const flavorBgColors: Record<string, string> = {
+  accent: 'bg-[#FF6B6B]',
+  secondary: 'bg-[#FFD93D]',
+  muted: 'bg-[#C4B5FD]',
+};
+
+const flavorColor = colorClasses[flavor.color] || colorClasses.accent;
+const bgColor = flavorBgColors[flavor.color] || flavorBgColors.accent;
+---
+
+<Layout title={`${flavor.name} | Maskanieves Helados`}>
+  <NavBar />
+
+  <main class={`min-h-screen ${bgColor} pb-20 lg:pb-32 relative overflow-hidden`}>
+    <div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1.5px, transparent 1.5px); background-size: 22px 22px;"></div>
+    <div class="absolute -top-24 -left-24 w-72 h-72 border-4 border-black bg-black rounded-full opacity-10 pointer-events-none"></div>
+    <div class="absolute -bottom-28 -right-20 w-80 h-80 border-4 border-black bg-white rounded-full opacity-20 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-16">
+      <a
+        href="/#sabores"
+        class="inline-flex items-center gap-2 border-4 border-black bg-white px-4 py-2 font-black text-sm uppercase shadow-neo-sm hover:bg-neo-secondary hover:shadow-none transition-all mb-8"
+      >
+        ← Volver a Sabores
+      </a>
+
+      <article class="border-4 border-black bg-white shadow-neo-xl overflow-hidden w-full">
+        <header class={`${flavorColor.bg} ${flavorColor.text} border-b-4 ${flavorColor.border} p-8 lg:p-12 relative`}>
+          <div class={`absolute top-4 right-4 ${flavor.badgeBg} ${flavor.badgeText} border-2 border-black px-3 py-1 font-black text-xs uppercase tracking-widest rotate-[3deg]`}>
+            {flavor.badge}
+          </div>
+          <span class="text-7xl block mb-2" role="img" aria-label={flavor.name}>{flavor.emoji}</span>
+          <h1 class="font-black text-4xl lg:text-5xl uppercase tracking-tight">{flavor.name}</h1>
+        </header>
+
+        <div class="p-8 lg:p-12 space-y-10">
+          <p class="font-bold text-lg leading-relaxed text-black/70 group">
+            <span class="inline-block group-hover:-translate-x-1 transition-transform duration-300">{flavor.longDesc}</span>
+          </p>
+
+          <section>
+            <h2 class="font-black text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black flex items-center gap-2">
+              <span class="inline-block animate-spin-slow">📸</span> Galería
+            </h2>
+            <div class="space-y-4">
+              <div class="border-4 border-black overflow-hidden shadow-neo-md group">
+                <img
+                  src={flavor.images[0]}
+                  alt={`${flavor.name} - vista principal`}
+                  class="w-full h-64 lg:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 border-4 border-transparent group-hover:border-neo-accent transition-all duration-300 pointer-events-none"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                {flavor.images.slice(1).map((img, i) => (
+                  <div class="border-4 border-black overflow-hidden shadow-neo-sm group relative">
+                    <img
+                      src={img}
+                      alt={`${flavor.name} - imagen ${i + 2}`}
+                      class="w-full h-32 lg:h-40 object-cover transition-all duration-500 group-hover:scale-110"
+                    />
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="font-black text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black flex items-center gap-2">
+              <span class="inline-block animate-bounce">🥛</span> Ingredientes
+            </h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {flavor.ingredients.map((ingredient, idx) => (
+                <li class="flex items-center gap-3 border-4 border-black bg-neo-bg px-4 py-3 shadow-neo-sm hover:shadow-neo-md hover:-translate-y-1 hover:bg-neo-secondary transition-all duration-200 group">
+                  <span class="w-2 h-2 rounded-full bg-black flex-shrink-0 group-hover:bg-neo-accent group-hover:scale-125 transition-all duration-200"></span>
+                  <span class="font-bold text-sm">{ingredient}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div class="border-t-4 border-black pt-8">
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href="https://www.instagram.com/maskanieves/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center border-4 border-black bg-neo-secondary font-black uppercase text-sm tracking-widest py-4 shadow-neo-sm hover:shadow-none hover:bg-black hover:text-neo-secondary transition-all"
+              >
+                Pedir este sabor
+              </a>
+              <a
+                href="/#sabores"
+                class="flex-1 text-center border-4 border-black bg-neo-bg font-black uppercase text-sm tracking-widest py-4 shadow-neo-sm hover:shadow-none hover:bg-neo-muted transition-all"
+              >
+                Ver más sabores
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</Layout>
