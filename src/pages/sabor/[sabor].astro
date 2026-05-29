@@ -62,28 +62,68 @@ const bgColor = flavorBgColors[flavor.color] || flavorBgColors.accent;
             <h2 class="font-black text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black flex items-center gap-2">
               <span class="inline-block animate-spin-slow">📸</span> Galería
             </h2>
-            <div class="space-y-4">
-              <div class="border-4 border-black overflow-hidden shadow-neo-md group">
-                <img
-                  src={flavor.images[0]}
-                  alt={`${flavor.name} - vista principal`}
-                  class="w-full h-64 lg:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div class="absolute inset-0 border-4 border-transparent group-hover:border-neo-accent transition-all duration-300 pointer-events-none"></div>
-              </div>
-              <div class="grid grid-cols-2 gap-4">
-                {flavor.images.slice(1).map((img, i) => (
-                  <div class="border-4 border-black overflow-hidden shadow-neo-sm group relative">
-                    <img
-                      src={img}
-                      alt={`${flavor.name} - imagen ${i + 2}`}
-                      class="w-full h-32 lg:h-40 object-cover transition-all duration-500 group-hover:scale-110"
-                    />
-                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
+
+            <div class="flex items-center gap-3">
+              <!-- Flecha izquierda -->
+              <button
+                type="button"
+                class="hidden sm:flex flex-shrink-0 w-12 h-12 border-4 border-black bg-neo-secondary font-black text-xl shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-100 items-center justify-center gallery-prev"
+                aria-label="Anterior imagen"
+              >
+                ←
+              </button>
+
+              <!-- Carrusel -->
+              <div
+                class="gallery-scroll flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth flex-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {flavor.images.map((img, i) => (
+                  <div class="flex-shrink-0 w-56 sm:w-64 lg:w-72 snap-start">
+                    <div class="border-4 border-black bg-white overflow-hidden shadow-neo-md group relative">
+                      <img
+                        src={img}
+                        alt={`${flavor.name} - foto ${i + 1}`}
+                        class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div class="absolute top-3 right-3 bg-black text-white font-black text-xs px-2 py-1 border-2 border-white rotate-[3deg]">
+                        {i + 1}/{flavor.images.length}
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
+
+              <!-- Flecha derecha -->
+              <button
+                type="button"
+                class="hidden sm:flex flex-shrink-0 w-12 h-12 border-4 border-black bg-neo-secondary font-black text-xl shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-100 items-center justify-center gallery-next"
+                aria-label="Siguiente imagen"
+              >
+                →
+              </button>
             </div>
+
+            <!-- Indicador móvil -->
+            <p class="mt-4 text-center sm:hidden">
+              <span class="inline-block border-4 border-black bg-black text-white font-black text-xs uppercase tracking-widest px-3 py-1 rotate-[-2deg]">
+                ← Desliza →
+              </span>
+            </p>
+
+            <script is:inline>
+              document.addEventListener('DOMContentLoaded', () => {
+                const scrollers = document.querySelectorAll('.gallery-scroll');
+                scrollers.forEach((scroller) => {
+                  const prev = scroller.parentElement?.querySelector('.gallery-prev');
+                  const next = scroller.parentElement?.querySelector('.gallery-next');
+                  const card = scroller.querySelector('div');
+                  const scrollAmount = card ? card.clientWidth + 16 : 272;
+                  if (prev) prev.addEventListener('click', () => scroller.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
+                  if (next) next.addEventListener('click', () => scroller.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
+                });
+              });
+            </script>
           </section>
 
           <section>
