@@ -11,6 +11,27 @@ import FooterSection from '../components/FooterSection.astro';
 ---
 
 <Layout>
+  <Fragment slot="head">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Maskanieves",
+        "description": "Helados artesanales hechos con ingredientes naturales y mucho amor. Sin conservantes, solo sabor puro.",
+        "url": "https://maskanieves.com",
+        "image": "https://maskanieves.com/images/logo_cuadrado.png",
+        "priceRange": "$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "MX"
+        },
+        "sameAs": [
+          "https://www.instagram.com/maskanieves/",
+          "https://www.facebook.com/MaskaNieves"
+        ]
+      }
+    </script>
+  </Fragment>
   <NavBar />
   <main>
     <HeroSection />

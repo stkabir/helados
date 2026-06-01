@@ -1,0 +1,78 @@
+---
+---
+
+<div
+  id="preloader"
+  class="fixed inset-0 z-[100] bg-neo-bg flex flex-col items-center justify-center transition-opacity duration-700"
+  aria-hidden="true"
+>
+  <div class="relative">
+    <!-- Background offset box for depth -->
+    <div
+      class="absolute border-4 border-black bg-neo-secondary w-32 h-32 sm:w-40 sm:h-40 rotate-[6deg] shadow-[12px_12px_0px_0px_#000]"
+    ></div>
+
+    <!-- Logo container -->
+    <div class="relative border-4 border-black bg-white w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center shadow-neo-md animate-preloader-scale">
+      <img
+        src="/images/logo_cuadrado.png"
+        alt="Maskanieves"
+        class="w-20 h-20 sm:w-24 sm:h-24 object-contain"
+        width="603"
+        height="603"
+      />
+    </div>
+  </div>
+
+  <!-- Loading text -->
+  <p class="mt-8 font-black uppercase text-sm tracking-widest text-black animate-pulse">
+    Cargando...
+  </p>
+</div>
+
+<style>
+  @keyframes preloader-scale {
+    0% {
+      transform: scale(0.85);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0.95);
+      opacity: 1;
+    }
+  }
+
+  .animate-preloader-scale {
+    animation: preloader-scale 1.5s ease-in-out infinite;
+  }
+</style>
+
+<script>
+  (function () {
+    const preloader = document.getElementById('preloader');
+    if (!preloader) return;
+
+    const hidePreloader = () => {
+      preloader.style.opacity = '0';
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 700);
+    };
+
+    // Hide when page is fully loaded, but show at least 1.2s
+    const minDelay = new Promise((resolve) => setTimeout(resolve, 1200));
+    const domReady = new Promise((resolve) => {
+      if (document.readyState === 'complete') {
+        resolve(undefined);
+      } else {
+        window.addEventListener('load', resolve, { once: true });
+      }
+    });
+
+    Promise.all([minDelay, domReady]).then(hidePreloader);
+  })();
+</script>

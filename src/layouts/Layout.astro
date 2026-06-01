@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Preloader from '../components/Preloader.astro';
 
 interface Props {
   title?: string;
@@ -10,6 +11,9 @@ const {
   title = 'MASKANIEVES — Helados Artesanales',
   description = 'Los helados más cremosos y deliciosos. Sabores únicos hechos con ingredientes naturales y mucho amor.',
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://maskanieves.com');
+const ogImageUrl = new URL('/images/logo_cuadrado.png', Astro.site || 'https://maskanieves.com');
 ---
 
 <!doctype html>
@@ -17,8 +21,7 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/images/logo_cuadrado.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,12 +30,33 @@ const {
     />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="603" />
+    <meta property="og:image:height" content="603" />
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImageUrl} />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Maskanieves" />
     <meta name="theme-color" content="#FF6B6B" />
+    <slot name="head" />
   </head>
   <body class="bg-neo-bg font-grotesk">
+    <Preloader />
     <slot />
   </body>
 </html>

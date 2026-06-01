@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página no encontrada — MASKANIEVES">
+  <main class="min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-neo-bg">
+    <!-- Logo -->
+    <div class="relative mb-10">
+      <div
+        class="absolute border-4 border-black bg-neo-secondary w-32 h-32 sm:w-40 sm:h-40 rotate-[6deg] shadow-[12px_12px_0px_0px_#000]"
+      ></div>
+      <div class="relative border-4 border-black bg-white w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center shadow-neo-md">
+        <img
+          src="/images/logo_cuadrado.png"
+          alt="Maskanieves"
+          class="w-20 h-20 sm:w-24 sm:h-24 object-contain"
+          width="603"
+          height="603"
+        />
+      </div>
+    </div>
+
+    <!-- Message -->
+    <h1 class="font-black text-4xl sm:text-6xl text-black text-center tracking-tighter mb-4">
+      ¡UPS!
+    </h1>
+    <p class="font-bold text-lg sm:text-xl text-black/70 text-center max-w-md mb-10">
+      La página que buscas no existe. Puede que se haya derretido o que nunca haya existido.
+    </p>
+
+    <!-- CTA -->
+    <a
+      href="/"
+      class="inline-flex items-center justify-center gap-2 border-4 border-black bg-neo-accent text-white font-black uppercase text-sm tracking-widest px-8 py-4 shadow-neo-md hover:-translate-y-1 hover:shadow-neo-lg active:translate-y-0 active:translate-x-[4px] active:shadow-none transition-all duration-100"
+    >
+      ← Volver al inicio
+    </a>
+  </main>
+</Layout>

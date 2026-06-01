@@ -28,7 +28,29 @@ const flavorColor = colorClasses[flavor.color] || colorClasses.accent;
 const bgColor = flavorBgColors[flavor.color] || flavorBgColors.accent;
 ---
 
-<Layout title={`${flavor.name} | Maskanieves Helados`}>
+<Layout
+  title={`${flavor.name} | Maskanieves Helados`}
+  description={flavor.longDesc}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: flavor.name,
+      description: flavor.longDesc,
+      image: flavor.images.map(img => `https://maskanieves.com${img}`),
+      brand: {
+        '@type': 'Brand',
+        name: 'Maskanieves',
+      },
+      offers: {
+        '@type': 'Offer',
+        url: `https://maskanieves.com/sabor/${flavor.slug}`,
+        availability: 'https://schema.org/InStock',
+        priceCurrency: 'MXN',
+      },
+    })} />
+  </Fragment>
   <NavBar />
 
   <main class={`min-h-screen ${bgColor} pb-20 lg:pb-32 relative overflow-hidden`}>
