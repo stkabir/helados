@@ -1,13 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import NavBar from '../components/NavBar.astro';
 import HeroSection from '../components/HeroSection.astro';
 import TickerBand from '../components/TickerBand.astro';
 import FlavorsSection from '../components/FlavorsSection.astro';
+import MenuSection from '../components/MenuSection.astro';
 import AboutSection from '../components/AboutSection.astro';
 import FeaturesSection from '../components/FeaturesSection.astro';
 import SocialSection from '../components/SocialSection.astro';
-import FooterSection from '../components/FooterSection.astro';
+import OrdersSection from '../components/OrdersSection.astro';
 ---
 
 <Layout>
@@ -15,31 +15,46 @@ import FooterSection from '../components/FooterSection.astro';
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": "IceCreamShop",
         "name": "Maskanieves",
-        "description": "Helados artesanales hechos con ingredientes naturales y mucho amor. Sin conservantes, solo sabor puro.",
+        "alternateName": "Maska Nieves",
+        "description": "Helados artesanales 100% naturales y orgánicos en Cancún. Servicio a domicilio, eventos y mayoreo.",
         "url": "https://maskanieves.com",
         "image": "https://maskanieves.com/images/logo_cuadrado.png",
+        "logo": "https://maskanieves.com/images/logo_cuadrado.png",
         "priceRange": "$",
+        "telephone": "+52 998 399 8550",
+        "areaServed": { "@type": "City", "name": "Cancún" },
         "address": {
           "@type": "PostalAddress",
+          "addressLocality": "Cancún",
+          "addressRegion": "Quintana Roo",
           "addressCountry": "MX"
         },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
         "sameAs": [
           "https://www.instagram.com/maskanieves/",
           "https://www.facebook.com/MaskaNieves"
-        ]
+        ],
+        "keywords": "helados, helados cancún, helados artesanales, cancún helados, helados naturales, helados orgánicos, sabores, maskanieves, maska nieves"
       }
     </script>
   </Fragment>
-  <NavBar />
   <main>
     <HeroSection />
     <TickerBand />
     <FlavorsSection />
+    <MenuSection />
     <AboutSection />
     <FeaturesSection />
     <SocialSection />
+    <OrdersSection />
   </main>
-  <FooterSection />
 </Layout>

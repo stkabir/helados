@@ -1,0 +1,12 @@
+---
+interface Props {
+  slug?: string;
+}
+const { slug = 'default' } = Astro.props;
+---
+
+<div
+  class="absolute inset-0 w-full h-full pointer-events-none"
+  style="background-image: url('/images/textura-cono-helado.png'); background-repeat: repeat; background-size: 80px 80px;"
+  aria-hidden="true"
+></div>

@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import Preloader from '../components/Preloader.astro';
+import NavBar from '../components/NavBar.astro';
+import FooterSection from '../components/FooterSection.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 
 interface Props {
   title?: string;
@@ -8,12 +11,13 @@ interface Props {
 }
 
 const {
-  title = 'MASKANIEVES — Helados Artesanales',
-  description = 'Los helados más cremosos y deliciosos. Sabores únicos hechos con ingredientes naturales y mucho amor.',
+  title = 'Maskanieves — Helados Artesanales en Cancún | Maska Nieves',
+  description = 'Helados artesanales en Cancún 100% naturales y orgánicos. Maska Nieves: sabores únicos con fruta natural, servicio a domicilio y eventos. ¡Pide por WhatsApp!',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://maskanieves.com');
 const ogImageUrl = new URL('/images/logo_cuadrado.png', Astro.site || 'https://maskanieves.com');
+const keywords = 'helados, helados cancún, helados artesanales, cancún helados, helados naturales, helados orgánicos, sabores de helado, helado a domicilio cancún, heladería cancún, maskanieves, maska nieves';
 ---
 
 <!doctype html>
@@ -25,14 +29,15 @@ const ogImageUrl = new URL('/images/logo_cuadrado.png', Astro.site || 'https://m
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=block"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es-mx" href="https://maskanieves.com" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
@@ -42,8 +47,8 @@ const ogImageUrl = new URL('/images/logo_cuadrado.png', Astro.site || 'https://m
     <meta property="og:image:width" content="603" />
     <meta property="og:image:height" content="603" />
     <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Maskanieves" />
 
-    <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalUrl} />
     <meta property="twitter:title" content={title} />
@@ -52,11 +57,21 @@ const ogImageUrl = new URL('/images/logo_cuadrado.png', Astro.site || 'https://m
 
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Maskanieves" />
-    <meta name="theme-color" content="#FF6B6B" />
+    <meta name="theme-color" content="#00A9C5" />
+    <meta name="geo.region" content="MX-ROO" />
+    <meta name="geo.placename" content="Cancún" />
+    <meta name="geo.position" content="21.1619;-86.8515" />
+    <meta name="ICBM" content="21.1619, -86.8515" />
+
     <slot name="head" />
   </head>
-  <body class="bg-neo-bg font-grotesk">
+  <body class="bg-neo-bg font-body">
     <Preloader />
-    <slot />
+    <NavBar />
+    <main>
+      <slot />
+    </main>
+    <FooterSection />
+    <WhatsAppFloat />
   </body>
 </html>

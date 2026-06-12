@@ -1,0 +1,16 @@
+---
+// Drip de sirope usando el PNG descargado (public/images/drip.png).
+// Se aplica vía mask-image con background-color dinámico por sabor.
+
+interface Props {
+  flavorBg: string;
+}
+
+const { flavorBg } = Astro.props;
+---
+
+<div
+  class="absolute top-0 left-0 w-full pointer-events-none"
+  style={`height: 160px; background-color: ${flavorBg}; -webkit-mask-image: url('/images/drip.png'); mask-image: url('/images/drip.png'); -webkit-mask-size: 100% 160px; mask-size: 100% 160px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: top left; mask-position: top left;`}
+  aria-hidden="true"
+></div>

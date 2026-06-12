@@ -2,13 +2,40 @@
 
 @theme {
   --color-neo-bg: #FFFDF5;
-  --color-neo-accent: #FF6B6B;
-  --color-neo-secondary: #FFD93D;
-  --color-neo-muted: #C4B5FD;
+  --color-neo-accent: #00A9C5;
+  --color-neo-secondary: #FF9E18;
+  --color-neo-warm: #FF6B00;
+  --color-neo-pink: #E24486;
+  --color-flavor-carlos-v: #7A2E00;
+  --color-flavor-beso-angel: #F5A8C0;
+  --color-flavor-3-leches: #FFD68A;
+  --color-flavor-maracuya: #FFD93D;
+  --color-flavor-mamey: #C04A1A;
+  --color-flavor-mango: #FFB347;
+  --color-flavor-guanabana: #B8E6EC;
+  --color-flavor-cafe: #5C2E00;
+  --color-flavor-vainilla: #FFEFB8;
+  --color-flavor-fresa: #FF4D6D;
+  --color-flavor-coco: #D4C5A0;
+  --color-flavor-limon: #E8FF8A;
   --font-grotesk: "Space Grotesk", sans-serif;
+  --font-display: "Archivo Black", "Space Grotesk", sans-serif;
+  --font-subtitle: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
 }
 
-/* ─── Custom Shadow Utilities ─────────────────────────── */
+@utility font-display {
+  font-family: "Archivo Black", "Space Grotesk", sans-serif;
+}
+
+@utility font-subtitle {
+  font-family: "Inter", sans-serif;
+}
+
+@utility font-body {
+  font-family: "Inter", sans-serif;
+}
+
 @utility shadow-neo-sm {
   box-shadow: 4px 4px 0px 0px #000;
 }
@@ -28,7 +55,6 @@
   box-shadow: 12px 12px 0px 0px #fff;
 }
 
-/* ─── Background Patterns ─────────────────────────────── */
 @utility neo-grid {
   background-size: 40px 40px;
   background-image:
@@ -46,7 +72,20 @@
   background-size: 24px 24px;
 }
 
-/* ─── Text Stroke ─────────────────────────────────────── */
+@utility neo-drip {
+  background-color: #FFFDF5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='400' viewBox='0 0 200 400'><g fill='rgba(0,169,197,0.18)'><path d='M30,40 Q24,60 30,75 Q36,60 30,40 Z'/><ellipse cx='80' cy='95' rx='6' ry='11'/><path d='M150,25 Q142,55 150,80 Q158,55 150,25 Z'/><ellipse cx='45' cy='155' rx='4' ry='7'/><path d='M120,130 Q114,160 120,185 Q126,160 120,130 Z'/><ellipse cx='180' cy='200' rx='5' ry='9'/><path d='M22,215 Q15,250 22,278 Q29,250 22,215 Z'/><ellipse cx='95' cy='265' rx='7' ry='13'/><path d='M160,290 Q153,325 160,355 Q167,325 160,290 Z'/><ellipse cx='55' cy='335' rx='5' ry='8'/><path d='M130,355 Q125,378 130,395 Q135,378 130,355 Z'/><ellipse cx='175' cy='110' rx='4' ry='6'/><ellipse cx='10' cy='180' rx='3' ry='5'/><ellipse cx='100' cy='45' rx='3' ry='5'/></g></svg>");
+  background-size: 200px 400px;
+  background-repeat: repeat;
+}
+
+@utility neo-drip-soft {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='400' viewBox='0 0 200 400'><g fill='rgba(0,169,197,0.10)'><path d='M30,40 Q24,60 30,75 Q36,60 30,40 Z'/><ellipse cx='80' cy='95' rx='6' ry='11'/><path d='M150,25 Q142,55 150,80 Q158,55 150,25 Z'/><ellipse cx='45' cy='155' rx='4' ry='7'/><path d='M120,130 Q114,160 120,185 Q126,160 120,130 Z'/><ellipse cx='180' cy='200' rx='5' ry='9'/><path d='M22,215 Q15,250 22,278 Q29,250 22,215 Z'/><ellipse cx='95' cy='265' rx='7' ry='13'/><path d='M160,290 Q153,325 160,355 Q167,325 160,290 Z'/><ellipse cx='55' cy='335' rx='5' ry='8'/><path d='M130,355 Q125,378 130,395 Q135,378 130,355 Z'/><ellipse cx='175' cy='110' rx='4' ry='6'/><ellipse cx='10' cy='180' rx='3' ry='5'/><ellipse cx='100' cy='45' rx='3' ry='5'/></g></svg>");
+  background-size: 200px 400px;
+  background-repeat: repeat;
+}
+
 @utility text-stroke {
   -webkit-text-stroke: 3px #000;
   color: transparent;
@@ -62,7 +101,6 @@
   color: transparent;
 }
 
-/* ─── Animations ─────────────────────────────────────── */
 @keyframes ticker {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -78,6 +116,16 @@
   50%       { transform: translateY(-14px) rotate(3deg); }
 }
 
+@keyframes ping-slow {
+  0%   { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes drip {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
 @utility animate-ticker {
   animation: ticker 30s linear infinite;
 }
@@ -90,14 +138,21 @@
   animation: float-up 4s ease-in-out infinite;
 }
 
-/* ─── Base Styles ─────────────────────────────────────── */
+@utility animate-ping-slow {
+  animation: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@utility animate-drip {
+  animation: drip 3.5s ease-in-out infinite;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   background-color: #FFFDF5;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Inter", sans-serif;
   overflow-x: hidden;
 }
 
@@ -105,11 +160,19 @@ body {
   box-sizing: border-box;
 }
 
-/* ─── Reduced Motion ─────────────────────────────────── */
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ticker,
   .animate-spin-slow,
-  .animate-float {
+  .animate-float,
+  .animate-ping-slow,
+  .animate-drip {
     animation: none !important;
   }
   * {

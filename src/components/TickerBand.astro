@@ -1,22 +1,23 @@
 ---
-const items = [
-  '🍦 HELADOS FRESCOS',
-  '🍧 PALETAS',
-  '🍨 SUNDAES',
-  '🥤 BATIDOS',
+import { flavors } from '../data/flavors.ts';
+
+const hardcoded = [
+  '🍦 HELADOS ARTESANALES',
   '⭐ HECHO CON AMOR',
   '🌿 INGREDIENTES NATURALES',
+  '✨ SIN CONSERVANTES',
   '🏆 FAVORITO DE LA CIUDAD',
-  '🍫 CHOCOLATE',
-  '🍓 FRESA',
-  '🥭 MANGO',
 ];
+
+const flavorNames = flavors.map((f) => `${f.icon} ${f.name.toUpperCase()}`);
+
+const items = [...hardcoded, ...flavorNames, ...hardcoded, ...flavorNames];
 ---
 
-<div class="border-y-4 border-black bg-neo-secondary overflow-hidden py-4" aria-hidden="true">
+<div class="border-y-4 border-black bg-[var(--color-neo-secondary)] overflow-hidden py-4" aria-hidden="true">
   <div class="animate-ticker flex w-max">
     {[...items, ...items].map((item) => (
-      <span class="inline-flex items-center gap-4 px-6 font-black text-sm sm:text-base uppercase tracking-widest whitespace-nowrap">
+      <span class="inline-flex items-center gap-4 px-6 font-display text-sm sm:text-base uppercase tracking-widest whitespace-nowrap text-black">
         {item}
         <span class="inline-block w-2 h-2 bg-black rounded-full flex-shrink-0"></span>
       </span>

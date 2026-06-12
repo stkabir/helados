@@ -1,0 +1,106 @@
+---
+const waDomicilio = 'https://wa.me/529983998550?text=Hola%20Maskanieves%2C%20quiero%20pedir%20helados%20a%20domicilio';
+const waEvento = 'https://wa.me/529983998550?text=Hola%20Maskanieves%2C%20me%20interesa%20un%20pedido%20para%20evento%2Fmayoreo';
+---
+
+<section id="pedidos-section" class="py-20 lg:py-32 bg-[var(--color-neo-bg)] relative overflow-hidden">
+  <div class="absolute inset-0 neo-drip-soft pointer-events-none opacity-50" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="inline-block mb-5 rotate-[1deg]">
+        <div class="border-4 border-black bg-[var(--color-neo-pink)] px-5 py-2 shadow-neo-sm">
+          <span class="font-display uppercase text-sm tracking-widest text-white">¿Cómo quieres tu helado?</span>
+        </div>
+      </div>
+      <h2 class="font-display text-[clamp(2.5rem,8vw,6rem)] tracking-tighter leading-none uppercase">
+        HAZ TU<br />
+        <span class="text-stroke">PEDIDO</span>
+      </h2>
+      <p class="font-body font-light text-lg text-black/70 mt-5 max-w-2xl mx-auto">
+        Estamos en Cancún, listos para llevarte el sabor Maskanieves a donde estés.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8 max-w-5xl mx-auto">
+
+      <!-- Servicio a Domicilio -->
+      <article class="relative border-4 border-black bg-white shadow-neo-lg hover:shadow-neo-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden">
+        <header
+          class="relative border-b-4 border-black p-8 text-center overflow-hidden"
+          style="background-color: var(--color-neo-accent);"
+        >
+          <div
+            class="absolute inset-0 neo-drip-soft pointer-events-none"
+            style="opacity: 0.3;"
+            aria-hidden="true"
+          ></div>
+          <div class="relative">
+            <span class="text-6xl block mb-3" aria-hidden="true">🚚</span>
+            <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-white">
+              Servicio a<br />Domicilio
+            </h3>
+          </div>
+        </header>
+        <div class="p-8">
+          <p class="font-body font-normal text-base leading-relaxed text-black/75 mb-6">
+            Recibe tus helados artesanales en la puerta de tu casa en Cancún y la zona hotelera.
+            Entregas rápidas y productos perfectamente conservados para que lleguen con la mejor textura.
+          </p>
+          <ul class="space-y-2 mb-7 font-body font-normal text-sm text-black/70">
+            <li class="flex items-start gap-2"><span class="text-[var(--color-neo-accent)] font-bold">✓</span> Cancún y zona hotelera</li>
+            <li class="flex items-start gap-2"><span class="text-[var(--color-neo-accent)] font-bold">✓</span> Producto congelado y empacado</li>
+            <li class="flex items-start gap-2"><span class="text-[var(--color-neo-accent)] font-bold">✓</span> Pedidos por WhatsApp</li>
+          </ul>
+          <a
+            href={waDomicilio}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full border-4 border-black bg-[var(--color-neo-accent)] text-white font-display uppercase text-sm tracking-widest px-6 py-4 shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all duration-100"
+          >
+            Pedir a Domicilio →
+          </a>
+        </div>
+      </article>
+
+      <!-- Eventos & Mayoreo -->
+      <article class="relative border-4 border-black bg-white shadow-neo-lg hover:shadow-neo-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden">
+        <header
+          class="relative border-b-4 border-black p-8 text-center overflow-hidden"
+          style="background-color: var(--color-neo-pink);"
+        >
+          <div
+            class="absolute inset-0 neo-drip-soft pointer-events-none"
+            style="opacity: 0.3;"
+            aria-hidden="true"
+          ></div>
+          <div class="relative">
+            <span class="text-6xl block mb-3" aria-hidden="true">🎉</span>
+            <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-white">
+              Eventos &<br />Mayoreo
+            </h3>
+          </div>
+        </header>
+        <div class="p-8">
+          <p class="font-body font-normal text-base leading-relaxed text-black/75 mb-6">
+            ¿Fiesta, evento corporativo o pedido al mayoreo? Cotizamos sin compromiso y llevamos el
+            sabor Maskanieves a tu evento, con atención personalizada y sabores a tu medida.
+          </p>
+          <ul class="space-y-2 mb-7 font-body font-normal text-sm text-black/70">
+            <li class="flex items-start gap-2"><span class="text-[var(--color-neo-pink)] font-bold">✓</span> Fiestas y eventos sociales</li>
+            <li class="flex items-start gap-2"><span class="text-[var(--color-neo-pink)] font-bold">✓</span> Eventos corporativos</li>
+            <li class="flex items-start gap-2"><span class="text-[var(--color-neo-pink)] font-bold">✓</span> Pedidos al mayoreo</li>
+          </ul>
+          <a
+            href={waEvento}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full border-4 border-black bg-[var(--color-neo-pink)] text-white font-display uppercase text-sm tracking-widest px-6 py-4 shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all duration-100"
+          >
+            Cotizar Evento →
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

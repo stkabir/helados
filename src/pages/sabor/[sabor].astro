@@ -1,7 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import NavBar from '../../components/NavBar.astro';
-import { flavors } from '../../data/flavors';
+import OrdersSection from '../../components/OrdersSection.astro';
+import ConeTexture from '../../components/ConeTexture.astro';
+import SyrupDrip from '../../components/SyrupDrip.astro';
+import { flavors, categoryLabels, flavorsByCategory } from '../../data/flavors';
+import type { Flavor } from '../../data/flavors';
 
 export function getStaticPaths() {
   return flavors.map((flavor) => ({
@@ -10,171 +13,229 @@ export function getStaticPaths() {
   }));
 }
 
-const { flavor } = Astro.props;
+interface PageProps {
+  flavor: Flavor;
+}
 
-const colorClasses: Record<string, { bg: string; text: string; border: string }> = {
-  accent: { bg: 'bg-neo-accent', text: 'text-white', border: 'border-black' },
-  secondary: { bg: 'bg-neo-secondary', text: 'text-black', border: 'border-black' },
-  muted: { bg: 'bg-neo-muted', text: 'text-black', border: 'border-black' },
-};
+const { flavor } = Astro.props as PageProps;
 
-const flavorBgColors: Record<string, string> = {
-  accent: 'bg-[#FF6B6B]',
-  secondary: 'bg-[#FFD93D]',
-  muted: 'bg-[#C4B5FD]',
-};
+const related = flavorsByCategory(flavor.category).filter((f) => f.slug !== flavor.slug);
 
-const flavorColor = colorClasses[flavor.color] || colorClasses.accent;
-const bgColor = flavorBgColors[flavor.color] || flavorBgColors.accent;
+const waMsg = `https://wa.me/529983998550?text=${encodeURIComponent(
+  `Hola Maskanieves, me interesa pedir el sabor ${flavor.name}`,
+)}`;
 ---
 
 <Layout
-  title={`${flavor.name} | Maskanieves Helados`}
-  description={flavor.longDesc}
+  title={`${flavor.name} | Maskanieves — Helados Artesanales en Cancún`}
+  description={`${flavor.description} Helado artesanal ${flavor.name} 100% natural. Pide a domicilio en Cancún por WhatsApp.`}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: flavor.name,
-      description: flavor.longDesc,
-      image: flavor.images.map(img => `https://maskanieves.com${img}`),
-      brand: {
-        '@type': 'Brand',
+      name: `${flavor.name} — Maskanieves`,
+      description: flavor.description,
+      image: 'https://maskanieves.com/images/logo_cuadrado.png',
+      brand: { '@type': 'Brand', name: 'Maskanieves' },
+      category: categoryLabels[flavor.category],
+      offers: [
+        {
+          '@type': 'Offer',
+          name: '½ Litro',
+          price: flavor.prices.medio,
+          priceCurrency: 'MXN',
+          availability: 'https://schema.org/InStock',
+          url: `https://maskanieves.com/sabor/${flavor.slug}`,
+        },
+        {
+          '@type': 'Offer',
+          name: '1 Litro',
+          price: flavor.prices.litro,
+          priceCurrency: 'MXN',
+          availability: 'https://schema.org/InStock',
+          url: `https://maskanieves.com/sabor/${flavor.slug}`,
+        },
+      ],
+      seller: {
+        '@type': 'IceCreamShop',
         name: 'Maskanieves',
-      },
-      offers: {
-        '@type': 'Offer',
-        url: `https://maskanieves.com/sabor/${flavor.slug}`,
-        availability: 'https://schema.org/InStock',
-        priceCurrency: 'MXN',
+        telephone: '+52 998 399 8550',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Cancún',
+          addressRegion: 'Quintana Roo',
+          addressCountry: 'MX',
+        },
+        areaServed: { '@type': 'City', name: 'Cancún' },
       },
     })} />
   </Fragment>
-  <NavBar />
 
-  <main class={`min-h-screen ${bgColor} pb-20 lg:pb-32 relative overflow-hidden`}>
-    <div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1.5px, transparent 1.5px); background-size: 22px 22px;"></div>
-    <div class="absolute -top-24 -left-24 w-72 h-72 border-4 border-black bg-black rounded-full opacity-10 pointer-events-none"></div>
-    <div class="absolute -bottom-28 -right-20 w-80 h-80 border-4 border-black bg-white rounded-full opacity-20 pointer-events-none"></div>
+  <main class="min-h-screen bg-[var(--color-neo-bg)] pb-20 lg:pb-32 relative overflow-hidden">
+    <div class="absolute inset-0 neo-drip-soft pointer-events-none opacity-60" aria-hidden="true"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-16">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12">
       <a
         href="/#sabores"
-        class="inline-flex items-center gap-2 border-4 border-black bg-white px-4 py-2 font-black text-sm uppercase shadow-neo-sm hover:bg-neo-secondary hover:shadow-none transition-all mb-8"
+        class="inline-flex items-center gap-2 border-4 border-black bg-white px-4 py-2 font-display text-sm uppercase tracking-widest shadow-neo-sm hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-100 mb-8"
       >
         ← Volver a Sabores
       </a>
 
-      <article class="border-4 border-black bg-white shadow-neo-xl overflow-hidden w-full">
-        <header class={`${flavorColor.bg} ${flavorColor.text} border-b-4 ${flavorColor.border} p-8 lg:p-12 relative`}>
-          <div class={`absolute top-4 right-4 ${flavor.badgeBg} ${flavor.badgeText} border-2 border-black px-3 py-1 font-black text-xs uppercase tracking-widest rotate-[3deg]`}>
-            {flavor.badge}
+      <article class="border-4 border-black bg-white shadow-neo-xl overflow-visible">
+        <header
+          class="relative border-b-4 border-black pt-14 pb-10 px-8 lg:pt-20 lg:pb-14 lg:px-12 overflow-hidden"
+          style={`color: var(${flavor.bgVar});`}
+        >
+          <!-- Textura de cono (mismo patrón del hero, color dinámico) -->
+          <ConeTexture slug={flavor.slug} />
+
+          <!-- Drip de sirope (color del sabor) -->
+          <SyrupDrip flavorBg={flavor.bgHex} />
+
+          <div
+            class="relative z-10 inline-block border-2 border-black bg-white/90 text-black px-3 py-1 font-display text-xs uppercase tracking-widest rotate-[3deg] mb-5"
+          >
+            {categoryLabels[flavor.category]}
           </div>
-          <span class="text-7xl block mb-2" role="img" aria-label={flavor.name}>{flavor.emoji}</span>
-          <h1 class="font-black text-4xl lg:text-5xl uppercase tracking-tight">{flavor.name}</h1>
+
+          <div class="relative z-10 flex items-center gap-4 mb-4">
+            <span class="text-7xl sm:text-8xl drop-shadow-sm" aria-hidden="true">{flavor.icon}</span>
+            <h1 class={`font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none ${flavor.textOnBg === 'white' ? 'text-white' : 'text-black'}`}>
+              {flavor.name}
+            </h1>
+          </div>
         </header>
 
         <div class="p-8 lg:p-12 space-y-10">
-          <p class="font-bold text-lg leading-relaxed text-black/70 group">
-            <span class="inline-block group-hover:-translate-x-1 transition-transform duration-300">{flavor.longDesc}</span>
+          <p class="font-body font-normal text-lg sm:text-xl leading-relaxed text-black/80">
+            {flavor.description}
           </p>
 
-          <section>
-            <h2 class="font-black text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black flex items-center gap-2">
-              <span class="inline-block animate-spin-slow">📸</span> Galería
-            </h2>
+          {flavor.images.length > 0 && (
+            <section>
+              <h2 class="font-display text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black flex items-center gap-2">
+                <span class="inline-block animate-spin-slow">📸</span> Galería
+              </h2>
 
-            <div class="flex items-center gap-3">
-              <!-- Flecha izquierda -->
-              <button
-                type="button"
-                class="hidden sm:flex flex-shrink-0 w-12 h-12 border-4 border-black bg-neo-secondary font-black text-xl shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-100 items-center justify-center gallery-prev"
-                aria-label="Anterior imagen"
-              >
-                ←
-              </button>
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  class="hidden sm:flex flex-shrink-0 w-12 h-12 border-4 border-black bg-[var(--color-neo-secondary)] font-display text-xl shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-100 items-center justify-center gallery-prev"
+                  aria-label="Anterior imagen"
+                >
+                  ←
+                </button>
 
-              <!-- Carrusel -->
-              <div
-                class="gallery-scroll flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth flex-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {flavor.images.map((img, i) => (
-                  <div class="flex-shrink-0 w-56 sm:w-64 lg:w-72 snap-start">
-                    <div class="border-4 border-black bg-white overflow-hidden shadow-neo-md group relative">
-                      <img
-                        src={img}
-                        alt={`${flavor.name} - foto ${i + 1}`}
-                        class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div class="absolute top-3 right-3 bg-black text-white font-black text-xs px-2 py-1 border-2 border-white rotate-[3deg]">
-                        {i + 1}/{flavor.images.length}
+                <div
+                  class="gallery-scroll flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth flex-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  {flavor.images.map((img, i) => (
+                    <div class="flex-shrink-0 w-56 sm:w-64 lg:w-72 snap-start">
+                      <div class="border-4 border-black bg-white overflow-hidden shadow-neo-md group relative">
+                        <img
+                          src={img}
+                          alt={`${flavor.name} - foto ${i + 1}`}
+                          class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                          width="600"
+                          height="800"
+                        />
+                        <div class="absolute top-3 right-3 bg-black text-white font-display text-xs px-2 py-1 border-2 border-white rotate-[3deg]">
+                          {i + 1}/{flavor.images.length}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  class="hidden sm:flex flex-shrink-0 w-12 h-12 border-4 border-black bg-[var(--color-neo-secondary)] font-display text-xl shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-100 items-center justify-center gallery-next"
+                  aria-label="Siguiente imagen"
+                >
+                  →
+                </button>
               </div>
 
-              <!-- Flecha derecha -->
-              <button
-                type="button"
-                class="hidden sm:flex flex-shrink-0 w-12 h-12 border-4 border-black bg-neo-secondary font-black text-xl shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-100 items-center justify-center gallery-next"
-                aria-label="Siguiente imagen"
-              >
-                →
-              </button>
-            </div>
+              <p class="mt-4 text-center sm:hidden">
+                <span class="inline-block border-4 border-black bg-black text-white font-display text-xs uppercase tracking-widest px-3 py-1 rotate-[-2deg]">
+                  ← Desliza →
+                </span>
+              </p>
 
-            <!-- Indicador móvil -->
-            <p class="mt-4 text-center sm:hidden">
-              <span class="inline-block border-4 border-black bg-black text-white font-black text-xs uppercase tracking-widest px-3 py-1 rotate-[-2deg]">
-                ← Desliza →
-              </span>
-            </p>
-
-            <script is:inline>
-              document.addEventListener('DOMContentLoaded', () => {
-                const scrollers = document.querySelectorAll('.gallery-scroll');
-                scrollers.forEach((scroller) => {
-                  const prev = scroller.parentElement?.querySelector('.gallery-prev');
-                  const next = scroller.parentElement?.querySelector('.gallery-next');
-                  const card = scroller.querySelector('div');
-                  const scrollAmount = card ? card.clientWidth + 16 : 272;
-                  if (prev) prev.addEventListener('click', () => scroller.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
-                  if (next) next.addEventListener('click', () => scroller.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
+              <script is:inline>
+                document.addEventListener('DOMContentLoaded', () => {
+                  const scrollers = document.querySelectorAll('.gallery-scroll');
+                  scrollers.forEach((scroller) => {
+                    const prev = scroller.parentElement?.querySelector('.gallery-prev');
+                    const next = scroller.parentElement?.querySelector('.gallery-next');
+                    const card = scroller.querySelector('div');
+                    const scrollAmount = card ? card.clientWidth + 16 : 272;
+                    if (prev) prev.addEventListener('click', () => scroller.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
+                    if (next) next.addEventListener('click', () => scroller.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
+                  });
                 });
-              });
-            </script>
+              </script>
+            </section>
+          )}
+
+          <section>
+            <h2 class="font-display text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black">
+              🥛 Precios
+            </h2>
+            <div class="grid grid-cols-2 gap-4 sm:gap-6">
+              <div class="border-4 border-black bg-[var(--color-neo-secondary)] p-6 sm:p-8 text-center shadow-neo-md">
+                <div class="font-display text-xs uppercase tracking-widest text-black/70">½ Litro</div>
+                <div class="font-display text-4xl sm:text-5xl text-black mt-1">${flavor.prices.medio}</div>
+                <div class="font-body font-light text-xs text-black/60 mt-2">MXN</div>
+              </div>
+              <div class="border-4 border-black bg-[var(--color-neo-accent)] p-6 sm:p-8 text-center shadow-neo-md">
+                <div class="font-display text-xs uppercase tracking-widest text-white/80">1 Litro</div>
+                <div class="font-display text-4xl sm:text-5xl text-white mt-1">${flavor.prices.litro}</div>
+                <div class="font-body font-light text-xs text-white/80 mt-2">MXN</div>
+              </div>
+            </div>
           </section>
 
           <section>
-            <h2 class="font-black text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black flex items-center gap-2">
-              <span class="inline-block animate-bounce">🥛</span> Ingredientes
+            <h2 class="font-display text-xl uppercase tracking-tight mb-6 pb-3 border-b-4 border-black">
+              ✨ Características
             </h2>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {flavor.ingredients.map((ingredient, idx) => (
-                <li class="flex items-center gap-3 border-4 border-black bg-neo-bg px-4 py-3 shadow-neo-sm hover:shadow-neo-md hover:-translate-y-1 hover:bg-neo-secondary transition-all duration-200 group">
-                  <span class="w-2 h-2 rounded-full bg-black flex-shrink-0 group-hover:bg-neo-accent group-hover:scale-125 transition-all duration-200"></span>
-                  <span class="font-bold text-sm">{ingredient}</span>
-                </li>
-              ))}
+              <li class="flex items-center gap-3 border-4 border-black bg-[var(--color-neo-bg)] px-4 py-3 shadow-neo-sm">
+                <span class="text-2xl" aria-hidden="true">🌿</span>
+                <span class="font-body font-semibold text-sm uppercase tracking-wide">100% Natural</span>
+              </li>
+              <li class="flex items-center gap-3 border-4 border-black bg-[var(--color-neo-bg)] px-4 py-3 shadow-neo-sm">
+                <span class="text-2xl" aria-hidden="true">🍃</span>
+                <span class="font-body font-semibold text-sm uppercase tracking-wide">Fruta Orgánica</span>
+              </li>
+              <li class="flex items-center gap-3 border-4 border-black bg-[var(--color-neo-bg)] px-4 py-3 shadow-neo-sm">
+                <span class="text-2xl" aria-hidden="true">👐</span>
+                <span class="font-body font-semibold text-sm uppercase tracking-wide">Hecho a Mano</span>
+              </li>
+              <li class="flex items-center gap-3 border-4 border-black bg-[var(--color-neo-bg)] px-4 py-3 shadow-neo-sm">
+                <span class="text-2xl" aria-hidden="true">✨</span>
+                <span class="font-body font-semibold text-sm uppercase tracking-wide">Sin Conservantes</span>
+              </li>
             </ul>
           </section>
 
           <div class="border-t-4 border-black pt-8">
             <div class="flex flex-col sm:flex-row gap-4">
               <a
-                href="https://www.instagram.com/maskanieves/"
+                href={waMsg}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 text-center border-4 border-black bg-neo-secondary font-black uppercase text-sm tracking-widest py-4 shadow-neo-sm hover:shadow-none hover:bg-black hover:text-neo-secondary transition-all"
+                class="flex-1 text-center border-4 border-black bg-[var(--color-neo-accent)] text-white font-display uppercase text-sm tracking-widest py-4 shadow-neo-sm hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all duration-100"
               >
-                Pedir este sabor
+                Pedir por WhatsApp →
               </a>
               <a
                 href="/#sabores"
-                class="flex-1 text-center border-4 border-black bg-neo-bg font-black uppercase text-sm tracking-widest py-4 shadow-neo-sm hover:shadow-none hover:bg-neo-muted transition-all"
+                class="flex-1 text-center border-4 border-black bg-[var(--color-neo-bg)] font-display uppercase text-sm tracking-widest py-4 shadow-neo-sm hover:bg-[var(--color-neo-secondary)] transition-all duration-100"
               >
                 Ver más sabores
               </a>
@@ -182,6 +243,47 @@ const bgColor = flavorBgColors[flavor.color] || flavorBgColors.accent;
           </div>
         </div>
       </article>
+
+      {related.length > 0 && (
+        <section class="mt-16">
+          <div class="flex items-center gap-4 mb-6">
+            <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">
+              Otros sabores {categoryLabels[flavor.category].toLowerCase()}
+            </h2>
+            <div class="flex-1 h-1 bg-black/10"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {related.map((r) => (
+              <a
+                href={`/sabor/${r.slug}`}
+                class="group border-4 border-black bg-white shadow-neo-md hover:shadow-neo-lg hover:-translate-y-1 transition-all duration-200 overflow-hidden"
+              >
+                <div
+                  class="relative border-b-4 border-black pt-10 pb-5 px-5 flex items-center gap-3 overflow-hidden"
+                  style={`color: var(${r.bgVar});`}
+                >
+                  <ConeTexture slug={r.slug} />
+                  <SyrupDrip flavorBg={r.bgHex} />
+                  <span class="relative z-10 text-4xl" aria-hidden="true">{r.icon}</span>
+                  <h3 class={`relative z-10 font-display text-xl uppercase tracking-tight ${r.textOnBg === 'white' ? 'text-white' : 'text-black'}`}>
+                    {r.name}
+                  </h3>
+                </div>
+                <div class="p-5">
+                  <p class="font-body font-light text-sm text-black/70 line-clamp-3 mb-3 min-h-[4rem]">
+                    {r.description}
+                  </p>
+                  <span class="font-display text-xs uppercase tracking-widest text-black underline group-hover:text-[var(--color-neo-accent)]">
+                    Ver detalle →
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
+
+    <OrdersSection />
   </main>
 </Layout>

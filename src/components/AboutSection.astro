@@ -1,6 +1,6 @@
 ---
 const stats = [
-  { number: '6+',    label: 'Sabores Únicos' },
+  { number: '12+',   label: 'Sabores Únicos' },
   { number: '100%',  label: 'Ingredientes Naturales' },
   { number: '0',     label: 'Conservantes' },
   { number: '∞',     label: 'Amor en Cada Bola' },
@@ -31,7 +31,7 @@ const stats = [
 
   <!-- Decorative rotated text in background -->
   <div
-    class="absolute -right-10 top-1/2 -translate-y-1/2 -rotate-90 font-black text-[10rem] lg:text-[14rem] text-white/[0.04] leading-none select-none pointer-events-none uppercase"
+    class="absolute -right-10 top-1/2 -translate-y-1/2 -rotate-90 font-display text-[10rem] lg:text-[14rem] text-white/[0.04] leading-none select-none pointer-events-none uppercase"
     aria-hidden="true"
   >
     HELADOS
@@ -43,52 +43,77 @@ const stats = [
       <!-- Left: Story -->
       <div>
         <div class="inline-block mb-8">
-          <div class="border-4 border-white bg-neo-accent px-5 py-2 shadow-neo-white">
-            <span class="font-black uppercase text-sm tracking-widest text-white">Nuestra Historia</span>
+          <div class="border-4 border-white bg-[var(--color-neo-accent)] px-5 py-2 shadow-neo-white">
+            <span class="font-display uppercase text-sm tracking-widest text-white">¿Quiénes Somos?</span>
           </div>
         </div>
 
         <blockquote class="mb-8">
-          <p class="font-black text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-neo-secondary">
-            "Nacimos con un sueño: que cada helado cuente una historia."
+          <p class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-[var(--color-neo-secondary)]">
+            "Maska Nieves, helados artesanales que refrescan Cancún."
           </p>
         </blockquote>
 
-        <p class="font-bold text-lg leading-relaxed text-white/75 mb-6">
-          Somos Maskanieves, una pequeña heladería artesanal con grandes sueños.
-          Cada día preparamos nuestros helados con los ingredientes más frescos,
-          sin conservantes artificiales, poniendo puro amor y pasión en cada bola.
+        <p class="font-body font-normal text-lg leading-relaxed text-white/75 mb-6">
+          Maska Nieves surge para cubrir la necesidad de satisfacer a clientes y consumidores
+          potenciales de un aperitivo (helado) de sabor único, refrescante y sobre todo natural.
+          Ante la competencia del mercado, destacamos por nuestros productos de calidad y los
+          trozos de fruta natural y orgánicos.
         </p>
 
-        <p class="font-bold text-lg leading-relaxed text-white/75 mb-10">
-          Nos inspira la tradición heladera y el sabor auténtico de los ingredientes
-          naturales. Creemos que un buen helado puede cambiar el humor de cualquier día.
+        <p class="font-body font-normal text-lg leading-relaxed text-white/75 mb-10">
+          Los productos orgánicos tienen hoy una gran demanda y un enorme potencial de
+          crecimiento en el Caribe Mexicano.
         </p>
 
         <a
           href="#sabores"
-          class="inline-flex items-center border-4 border-white bg-neo-secondary text-black font-black uppercase text-sm tracking-widest px-8 py-4 shadow-neo-white hover:shadow-neo-white-lg hover:-translate-y-1 active:translate-y-0 active:translate-x-[4px] active:shadow-none transition-all duration-100"
+          class="inline-flex items-center border-4 border-white bg-[var(--color-neo-secondary)] text-black font-display uppercase text-sm tracking-widest px-8 py-4 shadow-neo-white hover:shadow-neo-white-lg hover:-translate-y-1 active:translate-y-0 active:translate-x-[4px] active:shadow-none transition-all duration-100"
         >
           Ver Nuestros Sabores →
         </a>
       </div>
 
-      <!-- Right: Stats Grid -->
+      <!-- Right: Stats + Mission + Vision -->
       <div class="grid grid-cols-2 gap-5">
         {stats.map((stat) => (
           <div class="border-4 border-white bg-white/5 p-6 shadow-neo-white hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
-            <div class="font-black text-4xl sm:text-5xl text-neo-secondary leading-none mb-2">
+            <div class="font-display text-4xl sm:text-5xl text-[var(--color-neo-secondary)] leading-none mb-2">
               {stat.number}
             </div>
-            <div class="font-bold text-xs uppercase tracking-widest text-white/60">
+            <div class="font-body font-semibold text-xs uppercase tracking-widest text-white/60">
               {stat.label}
             </div>
           </div>
         ))}
 
-        <!-- Tagline card (full width) -->
-        <div class="col-span-2 border-4 border-white bg-neo-secondary p-6 shadow-neo-white">
-          <p class="font-black text-black text-xl sm:text-2xl uppercase tracking-tight leading-tight">
+        <!-- Misión -->
+        <div class="col-span-2 border-4 border-white bg-[var(--color-neo-secondary)] p-6 shadow-neo-white">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-2xl" aria-hidden="true">🎯</span>
+            <span class="font-display text-black text-xs uppercase tracking-widest">Nuestra Misión</span>
+          </div>
+          <p class="font-body font-normal text-black text-base sm:text-lg leading-snug">
+            Ofrecer helados artesanales 100% naturales, elaborados con fruta orgánica, que brinden
+            alegría y satisfacción a cada cliente en cada bocado, con la máxima calidad y servicio.
+          </p>
+        </div>
+
+        <!-- Visión -->
+        <div class="col-span-2 border-4 border-white bg-[var(--color-neo-pink)] p-6 shadow-neo-white">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-2xl" aria-hidden="true">🚀</span>
+            <span class="font-display text-white text-xs uppercase tracking-widest">Nuestra Visión</span>
+          </div>
+          <p class="font-body font-normal text-white text-base sm:text-lg leading-snug">
+            Ser la heladería artesanal líder en Cancún, reconocida por innovar con sabores orgánicos
+            únicos y expandir nuestra presencia por el Caribe Mexicano.
+          </p>
+        </div>
+
+        <!-- Tagline -->
+        <div class="col-span-2 border-4 border-white bg-[var(--color-neo-warm)] p-6 shadow-neo-white">
+          <p class="font-display text-white text-xl sm:text-2xl uppercase tracking-tight leading-tight">
             🍦 "Más frío, más rico,<br />más Maskanieves."
           </p>
         </div>
