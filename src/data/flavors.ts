@@ -8,6 +8,7 @@ export interface Flavor {
   description: string;
   bgVar: string;
   bgHex: string;
+  bgImage?: string;
   textOnBg: 'white' | 'black';
   prices: { medio: number; litro: number };
   images: string[];
@@ -21,6 +22,7 @@ export const flavors: Flavor[] = [
     category: 'premium',
     bgVar: '--color-flavor-carlos-v',
     bgHex: '#7A2E00',
+    bgImage: '/images/sabores/fondos/carlos-v.jpg',
     textOnBg: 'white',
     prices: { medio: 120, litro: 200 },
     images: [
@@ -38,6 +40,7 @@ export const flavors: Flavor[] = [
     category: 'premium',
     bgVar: '--color-flavor-beso-angel',
     bgHex: '#F5A8C0',
+    bgImage: '/images/sabores/fondos/beso-de-angel.jpg',
     textOnBg: 'black',
     prices: { medio: 120, litro: 200 },
     images: [
@@ -55,6 +58,7 @@ export const flavors: Flavor[] = [
     category: 'premium',
     bgVar: '--color-flavor-3-leches',
     bgHex: '#FFD68A',
+    bgImage: '/images/sabores/fondos/3-leches.jpg',
     textOnBg: 'black',
     prices: { medio: 120, litro: 200 },
     images: [
@@ -84,6 +88,7 @@ export const flavors: Flavor[] = [
     category: 'temporada',
     bgVar: '--color-flavor-mamey',
     bgHex: '#C04A1A',
+    bgImage: '/images/sabores/fondos/mamey.jpg',
     textOnBg: 'white',
     prices: { medio: 100, litro: 170 },
     images: [
@@ -101,6 +106,7 @@ export const flavors: Flavor[] = [
     category: 'temporada',
     bgVar: '--color-flavor-mango',
     bgHex: '#FFB347',
+    bgImage: '/images/sabores/fondos/mango.jpg',
     textOnBg: 'black',
     prices: { medio: 100, litro: 170 },
     images: [
@@ -118,6 +124,7 @@ export const flavors: Flavor[] = [
     category: 'temporada',
     bgVar: '--color-flavor-guanabana',
     bgHex: '#B8E6EC',
+    bgImage: '/images/sabores/fondos/guanabana.jpg',
     textOnBg: 'black',
     prices: { medio: 100, litro: 170 },
     images: [
@@ -135,6 +142,7 @@ export const flavors: Flavor[] = [
     category: 'estandar',
     bgVar: '--color-flavor-cafe',
     bgHex: '#5C2E00',
+    bgImage: '/images/sabores/fondos/cafe.jpg',
     textOnBg: 'white',
     prices: { medio: 100, litro: 170 },
     images: [
@@ -152,6 +160,7 @@ export const flavors: Flavor[] = [
     category: 'estandar',
     bgVar: '--color-flavor-vainilla',
     bgHex: '#FFEFB8',
+    bgImage: '/images/sabores/fondos/vainilla.jpg',
     textOnBg: 'black',
     prices: { medio: 100, litro: 170 },
     images: [
@@ -186,6 +195,7 @@ export const flavors: Flavor[] = [
     category: 'estandar',
     bgVar: '--color-flavor-coco',
     bgHex: '#D4C5A0',
+    bgImage: '/images/sabores/fondos/coco.jpg',
     textOnBg: 'black',
     prices: { medio: 100, litro: 170 },
     images: [
@@ -203,6 +213,7 @@ export const flavors: Flavor[] = [
     category: 'agua',
     bgVar: '--color-flavor-limon',
     bgHex: '#E8FF8A',
+    bgImage: '/images/sabores/fondos/limon.jpg',
     textOnBg: 'black',
     prices: { medio: 80, litro: 130 },
     images: [],
